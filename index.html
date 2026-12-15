@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conecta tus aplicaciones y automatiza tareas con Trama. Explora un flujo visual y ejecuta la demo en el navegador.">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Trama — Automatización visual</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA70lEQVR4nGNgQAMOUkIODSaqDf/TPf9TE4PMBJmNbh8K2O9rvp/aFqNjkB0DZjlOR9DTcgxHgOKF3pbDMDhN0CLBEYtBdjMMlOUwTLYDTobY/p/saADGIDZdHQCyUE1aHAWT6wiyHADyNboDQGIjxwEDHgUxeipgS0E0MpsuDoD5HtlCmCPICQWSHYDNMmyOookDYIkPW4LDJ0cVBxDjS3KigmgHEGM4OVGB1wGw4paUlI6slphiGqcDyM3rpOrD6QBySztS9Q1eBwx4FPynoM4nRd/QbRFRzQED3igd8Gb5gHdMBkXXbFB0Tgeqew4ABwauGg1R4mEAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Trama, inicio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>trama<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#producto">Producto</a>
+        <a href="#integraciones">Integraciones</a>
+        <a href="#plantillas">Plantillas</a>
+      </nav>
+      <a class="button header-button" href="#demo">Probar la demo <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title" id="producto">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="signal"></span> AUTOMATIZACIÓN VISUAL</div>
+        <h1 id="hero-title">Conecta tus apps.<br>Automatiza <em>lo demás.</em></h1>
+        <p>Diseña flujos visuales que conectan tus herramientas, mueven datos y se encargan de las tareas repetitivas.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#demo"><span data-icon="play" aria-hidden="true"></span> Probar la demo</a>
+          <a class="button secondary" href="#plantillas">Explorar plantillas <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="demo-wrap">
+        <section class="editor" id="demo" aria-label="Demostración interactiva de Trama">
+          <header class="editor-header">
+            <div class="editor-title">
+              <span class="editor-mark" data-icon="workflow" aria-hidden="true"></span>
+              <div><span class="editor-breadcrumb">DEMO INTERACTIVA</span><h2 id="flow-title">Calificación de leads</h2></div>
+            </div>
+            <button class="button run-button" id="run-flow" type="button"><span data-icon="play" aria-hidden="true"></span> Ejecutar flujo</button>
+          </header>
+          <div class="editor-body">
+            <div class="board" role="group" aria-label="Pasos del flujo">
+              <canvas class="connections" aria-hidden="true"></canvas>
+              <span class="branch-label branch-yes" aria-hidden="true">SÍ</span>
+              <span class="branch-label branch-no" aria-hidden="true">NO</span>
+              <div class="nodes" id="flow-nodes"></div>
+            </div>
+            <div class="demo-tools" aria-label="Controles del lienzo">
+              <button type="button" id="reset-flow" title="Reiniciar flujo" aria-label="Reiniciar flujo"><span data-icon="reset" aria-hidden="true"></span></button>
+              <span class="tool-divider"></span>
+              <button type="button" id="flow-help" title="Ayuda de la demo" aria-label="Ayuda de la demo"><span data-icon="help" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <footer class="editor-footer">
+            <span class="run-status" id="flow-status" role="status"><i></i><span>Listo para ejecutar</span></span>
+            <span class="editor-hint">Selecciona un nodo para ver su configuración</span>
+            <span id="step-count" class="step-count">5 nodos</span>
+          </footer>
+        </section>
+      </div>
+    </section>
+
+    <section class="integrations section-wrap" id="integraciones" aria-labelledby="integrations-title">
+      <h2 id="integrations-title">TUS HERRAMIENTAS, EN EL MISMO FLUJO</h2>
+      <ul class="integration-list">
+        <li><span data-icon="gmail" class="gmail" aria-hidden="true"></span> Gmail</li>
+        <li><span data-icon="slack" class="slack" aria-hidden="true"></span> Slack</li>
+        <li><span data-icon="sheet" class="sheet" aria-hidden="true"></span> Google Sheets</li>
+        <li><span data-icon="notion" class="notion" aria-hidden="true"></span> Notion</li>
+        <li><span data-icon="webhook" class="webhook" aria-hidden="true"></span> Webhooks</li>
+      </ul>
+    </section>
+
+    <section class="templates section-wrap" id="plantillas" aria-labelledby="templates-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">PLANTILLAS</p><h2 id="templates-title">Tu próximo flujo <em>empieza aquí.</em></h2></div>
+        <p>Elige un caso de uso, revisa sus pasos y ejecútalo con datos de ejemplo.</p>
+      </div>
+      <div class="template-grid">
+        <button type="button" class="template" data-template="leads">
+          <span class="template-icon webhook" data-icon="webhook" aria-hidden="true"></span>
+          <span class="template-category">VENTAS</span>
+          <strong>Calificación de leads</strong>
+          <span class="template-description">Clasifica los contactos entrantes y avisa a ventas cuando haya una oportunidad.</span>
+          <span class="template-link">Abrir en la demo <span aria-hidden="true">↗</span></span>
+        </button>
+        <button type="button" class="template" data-template="support">
+          <span class="template-icon slack" data-icon="slack" aria-hidden="true"></span>
+          <span class="template-category">SOPORTE</span>
+          <strong>Clasificación de solicitudes</strong>
+          <span class="template-description">Detecta solicitudes urgentes y envíalas al canal de guardia.</span>
+          <span class="template-link">Abrir en la demo <span aria-hidden="true">↗</span></span>
+        </button>
+        <button type="button" class="template" data-template="reports">
+          <span class="template-icon sheet" data-icon="sheet" aria-hidden="true"></span>
+          <span class="template-category">OPERACIONES</span>
+          <strong>Reporte semanal</strong>
+          <span class="template-description">Resume tu hoja de seguimiento y comparte los resultados por correo.</span>
+          <span class="template-link">Abrir en la demo <span aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="closing section-wrap" aria-labelledby="closing-title">
+      <div><p class="section-kicker">DEMO INTERACTIVA</p><h2 id="closing-title">Ve un flujo en acción.</h2></div>
+      <a class="button primary" href="#demo"><span data-icon="play" aria-hidden="true"></span> Probar la demo</a>
+    </section>
+  </main>
+  <footer class="site-footer section-wrap">
+    <a class="brand" href="#inicio" aria-label="Trama, inicio">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>trama<span class="brand-period">.</span></span>
+    </a>
+    <span>Automatización visual</span>
+    <a class="back-top" href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <dialog id="node-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-top">
+      <span class="section-kicker" id="dialog-kicker"></span>
+      <button class="close" aria-label="Cerrar">×</button>
+    </form>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-description"></p>
+    <pre id="dialog-data"></pre>
+  </dialog>
+</body>
+</html>
