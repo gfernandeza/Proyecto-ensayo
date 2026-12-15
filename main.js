@@ -174,6 +174,11 @@ function drawConnections() {
   const ctx = connections.getContext("2d");
   ctx.scale(dpr, dpr);
   ctx.lineWidth = 1.5;
+  const edgeColors = {
+    active: getComputedStyle(editor).getPropertyValue("--editor-accent").trim(),
+    success: "#83ad94",
+    skipped: "#573d4b",
+  };
 
   const nodes = [...nodeList.children];
   const edges = [[0, 1], [1, 2]];
@@ -189,11 +194,7 @@ function drawConnections() {
     const endY = (vertical ? to.top : to.top + to.height / 2) - bounds.top;
     const midX = (startX + endX) / 2;
     const midY = (startY + endY) / 2;
-    ctx.strokeStyle = {
-      active: "#ff9a7e",
-      success: "#83ad94",
-      skipped: "#4d4846",
-    }[nodes[destination].dataset.state] ?? "#827974";
+    ctx.strokeStyle = edgeColors[nodes[destination].dataset.state] ?? "#a28293";
 
     ctx.beginPath();
     ctx.moveTo(startX, startY);
